@@ -1,0 +1,16 @@
+# satBOT como servicio de systemd. instalar.sh genera deploy/generado/satbot.service con los marcadores llenos.
+# Marcadores: {{RAIZ}} carpeta del repositorio · {{USUARIO}} usuario que corre el programa
+#   sudo cp deploy/generado/satbot.service /etc/systemd/system/ && sudo systemctl enable --now satbot
+[Unit]
+Description=satBOT · consulta normativa al instante (prototipo InnovaCon 2026)
+After=network.target
+
+[Service]
+User={{USUARIO}}
+WorkingDirectory={{RAIZ}}
+ExecStart=/usr/bin/env bash {{RAIZ}}/deploy/iniciar.sh
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

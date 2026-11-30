@@ -1,0 +1,133 @@
+{
+ "nota": "Generado por app/catalogo_formularios.py desde el corpus (corte 23-nov-2026). Solo lo que dice el portal.",
+ "formularios": {
+  "45": {
+   "nombre": "Solicitud de Autorización de Impresión y Uso de Documentos y Formularios",
+   "pago": false,
+   "fuente": "https://portal.sat.gob.gt/portal/requisitos-tramites-agencias/autorizacion-de-documentos-tributarios-a-pequenos-contribuyentes-con-imposibilidad-material/",
+   "titulo_fuente": "Autorización de documentos tributarios a pequeños contribuyentes con imposibilidad material"
+  },
+  "452": {
+   "nombre": "Declaración Jurada para Inactivación y/o Activación de Vehículos Terrestres",
+   "pago": false,
+   "fuente": "https://portal.sat.gob.gt/portal/requisitos-tramites-agencias/traspaso-con-certificado-de-propiedad-de-vehiculos-endosado-y-legalizado-ante-notario-matriculados-con-resolucion-de-autorizacion-de-franquicia/",
+   "titulo_fuente": "Traspaso con Certificado de Propiedad de Vehículos Endosado y Legalizado ante Notario, matriculados con Resolución de Autorización de Franquicia"
+  },
+  "471": {
+   "nombre": "Inscripción y Actualización de Exportadores",
+   "pago": false,
+   "fuente": "https://portal.sat.gob.gt/portal/requisitos-tramites-agencias/cambio-de-regimen-especial-al-regimen-optativo-de-devolucion-de-credito-fiscal-de-iva-por-exportaciones/",
+   "titulo_fuente": "Cambio de Régimen Especial al Régimen Optativo de Devolución de Crédito Fiscal de IVA por Exportaciones"
+  },
+  "811": {
+   "nombre": "Ingresos Cobranza",
+   "pago": true,
+   "fuente": "https://portal.sat.gob.gt/portal/requisitos-tramites-agencias/requisitos-para-dejar-sin-efecto-anotacion-por-convenio-de-pago-iscv/",
+   "titulo_fuente": "Requisitos para dejar sin efecto anotación por Convenio de Pago ISCV"
+  },
+  "821": {
+   "nombre": "Solicitud de Facilidad de pago",
+   "pago": true,
+   "fuente": "https://portal.sat.gob.gt/portal/requisitos-tramites-agencias/solicitud-de-facilidad-de-pago/",
+   "titulo_fuente": "Solicitud de Facilidad de pago"
+  },
+  "2000": {
+   "nombre": "Boleta de pago en bancos autorizados",
+   "pago": true,
+   "fuente": "https://portal.sat.gob.gt/portal/requisitos-tramites-agencias/reposicion-de-certificado-de-propiedad-diplomaticos/",
+   "titulo_fuente": "Reposición de Placas de Circulación Diplomáticos"
+  },
+  "2124": {
+   "nombre": "Solicitud de devolución de crédito fiscal del IVA, de pagos indebidos o en exceso de otros impuestos, impuestos pagados",
+   "pago": true,
+   "fuente": "https://portal.sat.gob.gt/portal/requisitos-tramites-agencias/devolucion-acreditamiento-o-compensacion-del-impuesto-sobre-la-renta-anual-sat-141-version-vigente-de-pagos-en-exceso/",
+   "titulo_fuente": "Devolución, Acreditamiento o Compensación del Impuesto Sobre la Renta Anual, SAT-141 (Versión Vigente) de Pagos en Exceso."
+  },
+  "2237": {
+   "nombre": "IVA GENERAL",
+   "pago": false,
+   "fuente": "https://portal.sat.gob.gt/portal/requisitos-tramites-agencias/requisitos-correccion-de-nit/",
+   "titulo_fuente": "Corrección de NIT"
+  },
+  "2251": {
+   "nombre": "Solicitud de Devolución de Crédito Fiscal Régimen Especial Electrónico",
+   "pago": false,
+   "fuente": "https://portal.sat.gob.gt/portal/requisitos-tramites-agencias/requisitos-formulario-sat-2251/",
+   "titulo_fuente": "Requisitos Formulario SAT-2251"
+  },
+  "2311": {
+   "uso": "pago correspondiente al Impuesto al Valor Agregado (IVA) por enajenación de vehículos",
+   "pago": true,
+   "fuente": "https://portal.sat.gob.gt/portal/requisitos-tramites-agencias/traspaso-con-certificado-de-propiedad-de-vehiculos-endosado-y-legalizado-ante-notario-matriculados-con-resolucion-de-autorizacion-de-franquicia/",
+   "titulo_fuente": "Traspaso con Certificado de Propiedad de Vehículos Endosado y Legalizado ante Notario, matriculados con Resolución de Autorización de Franquicia",
+   "alias": "SAT-231"
+  },
+  "2350": {
+   "nombre": "Solicitud de Restitución de Pagos en Exceso del ISR Anual",
+   "pago": true,
+   "fuente": "https://portal.sat.gob.gt/portal/requisitos-tramites-agencias/formulario-electronico-sat-2350-version-vigente-solicitud-de-pagos-en-exceso/",
+   "titulo_fuente": "Formulario Electrónico SAT-2350 (versión vigente) Solicitud de Restitución de Pagos en Exceso del ISR Anual"
+  },
+  "2430": {
+   "nombre": "Solicitud de inscripción, traspaso de vehículos, reposición de distintivos, cambios, rectificaciones o transformaciones",
+   "pago": false,
+   "fuente": "https://portal.sat.gob.gt/portal/requisitos-tramites-agencias/cambio-de-color-motor-o-asientos/",
+   "titulo_fuente": "Cambio de Color, Motor o Asientos"
+  },
+  "4041": {
+   "nombre": "IPRIMA unitario",
+   "uso": "pago del Impuesto Específico a la Primera Matricula de Vehículos Automotores Terrestres (IPRIMA)",
+   "pago": true,
+   "fuente": "https://portal.sat.gob.gt/portal/requisitos-tramites-agencias/inscripcion-de-vehiculos-por-subasta/",
+   "titulo_fuente": "Inscripción de Vehículos por Subasta"
+  },
+  "4081": {
+   "nombre": "IPRIMA múltiple",
+   "pago": false,
+   "fuente": "https://portal.sat.gob.gt/portal/requisitos-tramites-agencias/inscripcion-de-vehiculos-por-subasta/",
+   "titulo_fuente": "Inscripción de Vehículos por Subasta"
+  },
+  "7190": {
+   "nombre": "Habilitación de Títulos",
+   "pago": true,
+   "fuente": "https://portal.sat.gob.gt/portal/requisitos-tramites-agencias/registro-y-habilitacion-de-titulos-para-ejercer-profesion/",
+   "titulo_fuente": "Registro y Habilitación de Títulos Universitarios"
+  },
+  "8028": {
+   "nombre": "Privativos SAT",
+   "pago": true,
+   "fuente": "https://portal.sat.gob.gt/portal/requisitos-tramites-agencias/despacho-de-distintivos-de-control-de-productos-importados-a-los-fabricantes-o-importadores-domiciliados-en-el-pais-y-a-las-personas-individuales-y-juridicas/",
+   "titulo_fuente": "Entrega de Distintivos de Control de Productos Importados en SAT a los Importadores Registrados en el Registro de Importadores Domiciliados en el País y a las Personas Individuales y Jurídicas que no sean Fabricantes ni Importadores."
+  },
+  "8370": {
+   "nombre": "Ingresos privativos por Gestión de vehículos",
+   "pago": true,
+   "fuente": "https://portal.sat.gob.gt/portal/requisitos-tramites-agencias/reposicion-de-certificado-de-propiedad-diplomaticos/",
+   "titulo_fuente": "Reposición de Placas de Circulación Diplomáticos"
+  },
+  "8611": {
+   "uso": "gestión de Traspaso y Certificado de Propiedad de Vehículos",
+   "pago": true,
+   "fuente": "https://portal.sat.gob.gt/portal/requisitos-tramites-agencias/traspaso-con-certificado-de-propiedad-de-vehiculos-endosado-y-legalizado-ante-notario-matriculados-con-resolucion-de-autorizacion-de-franquicia/",
+   "titulo_fuente": "Traspaso con Certificado de Propiedad de Vehículos Endosado y Legalizado ante Notario, matriculados con Resolución de Autorización de Franquicia",
+   "alias": "SAT-861"
+  },
+  "8620": {
+   "nombre": "Declaración Jurada, Solicitud y Recibo de Pago de Primeras Placas",
+   "pago": true,
+   "fuente": "https://portal.sat.gob.gt/portal/requisitos-tramites-agencias/asignacion-de-placas-de-uso-distribuidor/",
+   "titulo_fuente": "Asignación de Placas de Uso Distribuidor"
+  },
+  "8933": {
+   "nombre": "Declaración Jurada para Reposiciones, Modificaciones y Cambio de USO",
+   "uso": "pago por Gestión de Rectificación de NIT",
+   "pago": true,
+   "fuente": "https://portal.sat.gob.gt/portal/requisitos-tramites-agencias/reposicion-de-certificado-de-propiedad-diplomaticos/",
+   "titulo_fuente": "Reposición de Placas de Circulación Diplomáticos"
+  }
+ },
+ "alias": {
+  "231": "2311",
+  "861": "8611"
+ }
+}

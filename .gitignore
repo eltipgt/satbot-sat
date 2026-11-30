@@ -1,0 +1,18 @@
+# entorno y configuración local
+.venv/
+.env
+deploy/generado/
+__pycache__/
+*.pyc
+*.log
+*.pid
+
+# datos que se rehacen con herramientas/ (portal público, PDF, base, vectores) y registros de uso reales
+datos/
+corpus/
+
+# material de la SAT que no se publica y resultados de cada corrida de pruebas
+evaluacion/banco_depurado.json
+evaluacion/resultados_*.json
+evaluacion/faq_todas.json
+evaluacion/temas_todos.json

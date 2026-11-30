@@ -1,0 +1,1184 @@
+{
+ "nota": "Preguntas de precisión por trámite (23 nov 2026). Cada opción lleva a páginas concretas del portal SAT ('url': rutas después de /portal/) y, si hace falta, a una parte de la página ('enfoque': palabras que ubican el fragmento). 'detectar' preselecciona la opción cuando la consulta ya trae el dato. 'ir_a' pasa a otro trámite. 'accion': escalar (falla de sistema), interno (requiere el sistema de la SAT), ley_no_disponible (el PDF de la ley no se puede descargar del portal). Orden: de lo más específico a lo más general; gana el primer trámite cuyo 'disparador' coincide. Las expresiones van sobre texto en minúsculas y sin tildes.",
+ "complementos": {
+  "tercero_vehiculos": "requisitos-tramites-agencias/tercera-persona-autorizada-en-el-registro-fiscal-de-vehiculos/",
+  "tercero_rtu": "requisitos-tramites-agencias/tercera-persona-autorizada-rtu/"
+ },
+ "tramites": [
+  {
+   "id": "solvencia_o_mensaje",
+   "nombre": "Solvencia o mensaje en un formulario",
+   "banco": [
+    3
+   ],
+   "disparador": "solvente.*(mensaje|formulario)|(mensaje|alerta).*(formulario|declaraguate)",
+   "preguntas": [
+    {
+     "id": "que",
+     "texto": "¿Qué necesita el contribuyente?",
+     "opciones": [
+      {
+       "id": "solicitar",
+       "etiqueta": "Solicitar la solvencia fiscal",
+       "ir_a": "solvencia"
+      },
+      {
+       "id": "mensaje",
+       "etiqueta": "Le aparece un mensaje al validar un formulario",
+       "detectar": "mensaje|alerta|validar",
+       "url": [
+        "preguntas-frecuentes/cumplimiento-tributario/"
+       ],
+       "enfoque": "validar congelar formulario mensaje"
+      },
+      {
+       "id": "revisar",
+       "etiqueta": "Saber si ya está solvente con su NIT",
+       "accion": "interno",
+       "nota": "La situación de un NIT se revisa en el sistema de la SAT; no está en fuentes públicas."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fel_contrasena",
+   "nombre": "Contraseña para facturar (FEL)",
+   "banco": [
+    14
+   ],
+   "disparador": "(contrasena|clave|password|firma electronica).{0,40}(\\bfel\\b|factura)|(\\bfel\\b|factura electronica).{0,40}(contrasena|clave|password|firma)",
+   "preguntas": [
+    {
+     "id": "cual",
+     "texto": "¿Qué contraseña es?",
+     "opciones": [
+      {
+       "id": "firma",
+       "etiqueta": "La de la firma electrónica para emitir FEL",
+       "detectar": "\\bfel\\b|firma",
+       "url": [
+        "preguntas-frecuentes/cumplimiento-tributario/",
+        "efactura/"
+       ],
+       "enfoque": "generar firma electronica contrasena fel"
+      },
+      {
+       "id": "agencia",
+       "etiqueta": "La de Agencia Virtual",
+       "ir_a": "contrasena_agencia"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fel",
+   "nombre": "Factura electrónica (FEL)",
+   "disparador": "\\bfel\\b|factura electronica|\\bdte\\b|documentos? tributarios? electronicos?|certificador",
+   "preguntas": [
+    {
+     "id": "que",
+     "texto": "¿Qué necesita hacer con FEL?",
+     "opciones": [
+      {
+       "id": "contrasena",
+       "etiqueta": "Contraseña o firma electrónica",
+       "detectar": "contrasena|clave|password|firma",
+       "ir_a": "fel_contrasena"
+      },
+      {
+       "id": "habilitarse",
+       "etiqueta": "Habilitarse como emisor",
+       "detectar": "habilit|afili|empezar a facturar|emisor",
+       "url": [
+        "preguntas-frecuentes/cumplimiento-tributario/",
+        "efactura/"
+       ],
+       "enfoque": "como me habilito para emitir documentos tributarios electronicos"
+      },
+      {
+       "id": "anular",
+       "etiqueta": "Anular una factura que emitió",
+       "detectar": "anul",
+       "url": [
+        "preguntas-frecuentes/cumplimiento-tributario/",
+        "emisor-de-dte/"
+       ],
+       "enfoque": "cual es el plazo para anular documentos tributarios electronicos en el regimen fel"
+      },
+      {
+       "id": "rechazar",
+       "etiqueta": "Le emitieron una factura que no reconoce",
+       "detectar": "no (realice|hice|reconozco)|a mi nombre|rechaz",
+       "url": [
+        "preguntas-frecuentes/cumplimiento-tributario/"
+       ],
+       "enfoque": "emiten un documento tributario electronico a mi nombre y no realice la compra rechazar"
+      },
+      {
+       "id": "consultar",
+       "etiqueta": "Consultar o descargar facturas emitidas o recibidas",
+       "detectar": "consult|descarg|recibid|emitid",
+       "url": [
+        "preguntas-frecuentes/declaraguate/",
+        "preguntas-frecuentes/cumplimiento-tributario/"
+       ],
+       "enfoque": "donde puedo consultar el detalle de mis documentos tributarios electronicos emitidos descargar"
+      },
+      {
+       "id": "certificador",
+       "etiqueta": "Certificadores autorizados",
+       "detectar": "certificador",
+       "url": [
+        "certificador-de-dte/",
+        "preguntas-frecuentes/cumplimiento-tributario/"
+       ],
+       "enfoque": "certificadores autorizados por la sat"
+      },
+      {
+       "id": "pequeno",
+       "etiqueta": "Pequeño contribuyente",
+       "detectar": "pequeno",
+       "url": [
+        "preguntas-frecuentes/cumplimiento-tributario/"
+       ],
+       "enfoque": "pequenos contribuyentes obligados emitir documentos tributarios electronicos"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "contrasena_agencia",
+   "nombre": "Contraseña de Agencia Virtual o banca virtual",
+   "banco": [
+    5
+   ],
+   "disparador": "banca virtual|contrasena|clave|password",
+   "preguntas": [
+    {
+     "id": "que_pasa",
+     "texto": "¿Qué le pasa al contribuyente?",
+     "opciones": [
+      {
+       "id": "falla",
+       "etiqueta": "La pantalla no le deja escribir o da error",
+       "detectar": "no (me )?(permite|deja)|error|no funciona",
+       "accion": "escalar",
+       "nota": "Es una falla del sistema: corresponde reportarla a soporte."
+      },
+      {
+       "id": "olvido",
+       "etiqueta": "Olvidó la contraseña o la quiere cambiar",
+       "detectar": "olvid|cambi|recuper",
+       "url": [
+        "recuperacion-contrasena/",
+        "requisitos-tramites-agencias/cambio-de-contrasena-de-agencia-virtual-a-distancia/"
+       ]
+      },
+      {
+       "id": "cual",
+       "etiqueta": "No sabe qué contraseña le piden",
+       "accion": "sin_fuente",
+       "nota": "No hay una página pública que lo explique; la SAT debe documentarlo (pregunta 5 del banco, sin respuesta)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "domicilio",
+   "nombre": "Actualización de domicilio fiscal",
+   "banco": [
+    4
+   ],
+   "disparador": "domici|direccion fiscal",
+   "preguntas": [
+    {
+     "id": "canal",
+     "texto": "¿Por dónde lo hará?",
+     "opciones": [
+      {
+       "id": "virtual",
+       "etiqueta": "Agencia Virtual",
+       "detectar": "agencia virtual|en linea",
+       "url": [
+        "requisitos-tramites-agencias/actualizacion-de-domicilio-fiscal/"
+       ],
+       "enfoque": "agencia virtual gestion"
+      },
+      {
+       "id": "oficina",
+       "etiqueta": "Oficina o agencia tributaria",
+       "detectar": "oficina|agencia tributaria|presencial",
+       "url": [
+        "requisitos-tramites-agencias/actualizacion-de-domicilio-fiscal/"
+       ],
+       "enfoque": "oficina agencia requisitos documento"
+      }
+     ]
+    },
+    {
+     "id": "quien",
+     "texto": "¿Quién hace el trámite?",
+     "opciones": [
+      {
+       "id": "titular",
+       "etiqueta": "El contribuyente o su representante legal"
+      },
+      {
+       "id": "tercero",
+       "etiqueta": "Un tercero autorizado",
+       "detectar": "tercer|mandatari",
+       "complemento": "tercero_rtu"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "contador",
+   "nombre": "Contador",
+   "banco": [
+    19
+   ],
+   "disparador": "contador",
+   "preguntas": [
+    {
+     "id": "que",
+     "texto": "¿Qué trámite es?",
+     "opciones": [
+      {
+       "id": "nombrar",
+       "etiqueta": "Nombrar o cambiar el contador de un contribuyente",
+       "detectar": "nombr|cambi|actualiz",
+       "url": [
+        "requisitos-tramites-agencias/actualizacion-nombramiento-o-cambio-de-perito-contador/"
+       ]
+      },
+      {
+       "id": "inscribirse",
+       "etiqueta": "Inscribirse como perito contador",
+       "detectar": "inscrib|registr",
+       "url": [
+        "requisitos-tramites-agencias/inscripcion-de-peritos-contadores/",
+        "registro-de-contadores-en-agencia-virtual/"
+       ]
+      },
+      {
+       "id": "datos",
+       "etiqueta": "Actualizar sus datos como contador inscrito",
+       "url": [
+        "requisitos-tramites-agencias/actualizacion-al-registro-de-peritos-contadores-o-contadores-publicos-y-auditores/"
+       ]
+      },
+      {
+       "id": "baja",
+       "etiqueta": "Darse de baja como contador",
+       "detectar": "baja",
+       "url": [
+        "aviso-de-baja-como-contador-registrado-en-agencia-virtual/"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "solvencia",
+   "nombre": "Solvencia fiscal",
+   "banco": [
+    12
+   ],
+   "disparador": "solven|\\bsofi\\b",
+   "preguntas": [
+    {
+     "id": "que",
+     "texto": "¿Qué quiere saber?",
+     "opciones": [
+      {
+       "id": "como",
+       "etiqueta": "Cómo solicitarla",
+       "url": [
+        "preguntas-frecuentes/cumplimiento-tributario/",
+        "solvencia-fiscal/"
+       ],
+       "enfoque": "solvencia fiscal solicitar sat-8421 declaraguate"
+      },
+      {
+       "id": "costo",
+       "etiqueta": "Cuánto cuesta",
+       "detectar": "cuest|costo|precio|pagar",
+       "url": [
+        "preguntas-frecuentes/cumplimiento-tributario/"
+       ],
+       "enfoque": "cuanto cuesta solvencia fiscal"
+      },
+      {
+       "id": "plazo",
+       "etiqueta": "Cuánto tarda o ya pasó el plazo",
+       "detectar": "cuanto (tiempo|tarda)|plazo|dias|no me ha llegado|no la he recibido",
+       "url": [
+        "preguntas-frecuentes/cumplimiento-tributario/",
+        "bitacora-de-solvencia-fiscal/"
+       ],
+       "enfoque": "en cuanto tiempo se emite la solvencia fiscal"
+      },
+      {
+       "id": "validar",
+       "etiqueta": "Validar una solvencia (si es auténtica)",
+       "detectar": "valid|verific|autentic|\\bqr\\b",
+       "url": [
+        "preguntas-frecuentes/cumplimiento-tributario/"
+       ],
+       "enfoque": "como valido la solvencia fiscal"
+      },
+      {
+       "id": "pendientes",
+       "etiqueta": "Tiene omisos u obligaciones pendientes",
+       "detectar": "omis|pendiente|moros|inactiv|no me (la )?dan",
+       "url": [
+        "preguntas-frecuentes/cumplimiento-tributario/",
+        "requisitos-sofi/"
+       ],
+       "enfoque": "en donde puedo ver mis obligaciones pendientes omisos"
+      },
+      {
+       "id": "quien",
+       "etiqueta": "Quién puede pedirla y qué revisan",
+       "detectar": "quien|quienes|obligaciones que analizan|base legal",
+       "url": [
+        "preguntas-frecuentes/cumplimiento-tributario/"
+       ],
+       "enfoque": "quienes pueden solicitar solvencia fiscal obligaciones que analizan"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "actualizar_rtu",
+   "nombre": "Actualización de datos en el RTU",
+   "banco": [
+    2
+   ],
+   "disparador": "actualiz|\\brtu\\b|cambi\\w* .{0,10}correo",
+   "preguntas": [
+    {
+     "id": "dato",
+     "texto": "¿Qué dato quiere actualizar?",
+     "opciones": [
+      {
+       "id": "domicilio",
+       "etiqueta": "Domicilio fiscal",
+       "ir_a": "domicilio"
+      },
+      {
+       "id": "contador",
+       "etiqueta": "Contador",
+       "ir_a": "contador"
+      },
+      {
+       "id": "correo",
+       "etiqueta": "Correo electrónico",
+       "detectar": "correo",
+       "url": [
+        "cambio-de-correo-electronico-de-agencia-virtual/"
+       ]
+      },
+      {
+       "id": "identificacion",
+       "etiqueta": "Datos de identificación (nombre, DPI)",
+       "detectar": "nombre|identificacion|\\bdpi\\b",
+       "url": [
+        "requisitos-tramites-agencias/actualizacion-de-datos-de-identificacion/"
+       ]
+      },
+      {
+       "id": "otros",
+       "etiqueta": "Otros datos del RTU desde Agencia Virtual",
+       "url": [
+        "rtu-digital/actualizacion-de-datos/",
+        "rtu-digital/"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cambio_vehiculo",
+   "nombre": "Cambio de motor, color o asientos",
+   "banco": [
+    1
+   ],
+   "disparador": "motor|cambio de color|asientos",
+   "preguntas": [
+    {
+     "id": "que",
+     "texto": "¿Qué se cambió?",
+     "opciones": [
+      {
+       "id": "motor",
+       "etiqueta": "Motor",
+       "detectar": "motor",
+       "url": [
+        "requisitos-tramites-agencias/cambio-de-color-motor-o-asientos/"
+       ],
+       "enfoque": "cambio de motor"
+      },
+      {
+       "id": "color",
+       "etiqueta": "Color",
+       "detectar": "color",
+       "url": [
+        "requisitos-tramites-agencias/cambio-de-color-motor-o-asientos/"
+       ],
+       "enfoque": "cambio de color"
+      },
+      {
+       "id": "asientos",
+       "etiqueta": "Asientos",
+       "detectar": "asiento",
+       "url": [
+        "requisitos-tramites-agencias/cambio-de-color-motor-o-asientos/"
+       ],
+       "enfoque": "cambio de asientos"
+      },
+      {
+       "id": "inscripcion",
+       "etiqueta": "Vehículo que se inscribe por primera vez ya con el cambio",
+       "detectar": "inscrib|primera",
+       "url": [
+        "requisitos-tramites-agencias/inscripcion-de-vehiculos-con-cambio-de-motor-y-o-color/"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "documentos",
+     "texto": "¿Tiene la tarjeta de circulación y el certificado de propiedad?",
+     "opciones": [
+      {
+       "id": "si",
+       "etiqueta": "Sí"
+      },
+      {
+       "id": "robo",
+       "etiqueta": "No, por robo o hurto",
+       "detectar": "robo|hurto",
+       "enfoque": "robo hurto denuncia"
+      },
+      {
+       "id": "perdida",
+       "etiqueta": "No, por pérdida o extravío",
+       "detectar": "perdi|extravi",
+       "enfoque": "perdida extravio"
+      }
+     ]
+    },
+    {
+     "id": "quien",
+     "texto": "¿Quién hace el trámite?",
+     "opciones": [
+      {
+       "id": "titular",
+       "etiqueta": "El propietario o su representante legal"
+      },
+      {
+       "id": "tercero",
+       "etiqueta": "Un tercero autorizado",
+       "detectar": "tercer|mandatari",
+       "complemento": "tercero_vehiculos"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "inactivacion",
+   "nombre": "Inactivación de vehículo",
+   "banco": [
+    6
+   ],
+   "disparador": "inactiv|(dar|darlo|darla)? ?de baja.{0,30}(carro|vehicul|moto|camion)|(carro|vehicul|moto|camion).{0,30}de baja",
+   "preguntas": [
+    {
+     "id": "motivo",
+     "texto": "¿Por qué motivo se inactiva?",
+     "opciones": [
+      {
+       "id": "definitivo",
+       "etiqueta": "Retiro definitivo",
+       "detectar": "retiro definitivo|definitiv",
+       "url": [
+        "requisitos-tramites-agencias/inactivacion-de-vehiculos-por-retiro-definitivo/"
+       ]
+      },
+      {
+       "id": "robo",
+       "etiqueta": "Robo o hurto",
+       "detectar": "robo|hurto|robaron",
+       "url": [
+        "requisitos-tramites-agencias/inactivacion-de-vehiculos-por-robo-o-hurto/"
+       ]
+      },
+      {
+       "id": "aseg_def",
+       "etiqueta": "Aseguradora, retiro definitivo",
+       "url": [
+        "requisitos-tramites-agencias/inactivacion-de-vehiculos-por-retiro-definitivo-aseguradora/"
+       ]
+      },
+      {
+       "id": "aseg_temp",
+       "etiqueta": "Aseguradora, retiro temporal",
+       "detectar": "temporal",
+       "url": [
+        "requisitos-tramites-agencias/inactivacion-de-vehiculos-por-retiro-temporal-aseguradora/"
+       ]
+      },
+      {
+       "id": "mp",
+       "etiqueta": "Orden del Ministerio Público",
+       "detectar": "ministerio publico",
+       "url": [
+        "requisitos-tramites-agencias/inactivacion-de-vehiculos-por-orden-del-ministerio-publico/"
+       ]
+      },
+      {
+       "id": "judicial",
+       "etiqueta": "Orden judicial",
+       "detectar": "orden judicial|juez",
+       "url": [
+        "requisitos-tramites-agencias/inactivacion-de-vehiculos-por-orden-judicial/"
+       ]
+      },
+      {
+       "id": "subasta_muni",
+       "etiqueta": "Subasta municipal (desarme o chatarra)",
+       "detectar": "municipal",
+       "url": [
+        "requisitos-tramites-agencias/inactivacion-de-vehiculos-por-retiro-definitivo-por-subasta-de-municipalidades-para-vehiculos-de-desarme-y-o-chatarra/"
+       ]
+      },
+      {
+       "id": "subasta_oj",
+       "etiqueta": "Subasta del Organismo Judicial (desarme o chatarra)",
+       "detectar": "organismo judicial",
+       "url": [
+        "requisitos-tramites-agencias/inactivacion-de-vehiculos-por-retiro-definitivo-por-subasta-del-organismo-judicial-para-vehiculos-de-desarme-y-o-chatarra/"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "exporta",
+     "texto": "¿El vehículo se va a exportar?",
+     "opciones": [
+      {
+       "id": "no",
+       "etiqueta": "No"
+      },
+      {
+       "id": "si",
+       "etiqueta": "Sí",
+       "detectar": "export",
+       "enfoque": "exportado duca"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "traspaso",
+   "nombre": "Traspaso de vehículo",
+   "banco": [
+    18
+   ],
+   "disparador": "traspas|pasar.{0,25}(carro|vehicul|moto|camion).{0,25}nombre|(carro|vehicul|moto|camion).{0,25}a nombre de",
+   "preguntas": [
+    {
+     "id": "forma",
+     "texto": "¿Cómo se hace el traspaso?",
+     "opciones": [
+      {
+       "id": "endosado",
+       "etiqueta": "Certificado de propiedad endosado ante notario",
+       "detectar": "endos|certificado",
+       "url": [
+        "requisitos-tramites-agencias/traspaso-con-certificado-de-propiedad-de-vehiculos/"
+       ]
+      },
+      {
+       "id": "electronico",
+       "etiqueta": "Traspaso electrónico por notario",
+       "detectar": "electronic",
+       "url": [
+        "requisitos-tramites-agencias/traspaso-electronico-de-vehiculos-por-notario-con-anexo-del-certificado-de-propiedad-emitido-via-declaraguate-en-agencia-virtual/"
+       ]
+      },
+      {
+       "id": "franquicia",
+       "etiqueta": "Vehículo con franquicia",
+       "detectar": "franquicia",
+       "url": [
+        "requisitos-tramites-agencias/traspaso-con-certificado-de-propiedad-de-vehiculos-endosado-y-legalizado-ante-notario-matriculados-con-resolucion-de-autorizacion-de-franquicia/"
+       ]
+      },
+      {
+       "id": "declaracion",
+       "etiqueta": "Declaración jurada o mandato",
+       "detectar": "declaracion jurada|mandato",
+       "url": [
+        "requisitos-tramites-agencias/traspaso-con-declaracion-jurada/",
+        "requisitos-tramites-agencias/activacion-de-vehiculos-por-traspaso-con-declaracion-jurada-o-mandato/"
+       ]
+      },
+      {
+       "id": "sucesorio",
+       "etiqueta": "Herencia (proceso sucesorio)",
+       "detectar": "herencia|sucesori|fallec",
+       "url": [
+        "requisitos-tramites-agencias/traspaso-por-proceso-sucesorio/"
+       ]
+      },
+      {
+       "id": "judicial",
+       "etiqueta": "Orden judicial o comiso",
+       "detectar": "judicial|comiso",
+       "url": [
+        "requisitos-tramites-agencias/traspaso-por-orden-judicial/",
+        "requisitos-tramites-agencias/traspaso-por-comiso-a-favor-del-organismo-judicial/"
+       ]
+      },
+      {
+       "id": "subasta",
+       "etiqueta": "Subasta, sorteo o rifa",
+       "detectar": "subasta|sorteo|rifa",
+       "url": [
+        "requisitos-tramites-agencias/traspaso-por-subasta/",
+        "requisitos-tramites-agencias/traspaso-por-sorteo-o-rifa/"
+       ]
+      },
+      {
+       "id": "empresa",
+       "etiqueta": "Leasing, fusión, aportación a capital o adjudicación en pago",
+       "detectar": "leasing|fusion|aportacion|adjudicacion",
+       "url": [
+        "requisitos-tramites-agencias/traspaso-por-leasing/",
+        "requisitos-tramites-agencias/traspaso-por-fusion-de-sociedades/",
+        "requisitos-tramites-agencias/traspaso-por-aportacion-a-capital/",
+        "requisitos-tramites-agencias/traspaso-por-adjudicacion-en-pago/"
+       ]
+      },
+      {
+       "id": "aseguradora",
+       "etiqueta": "Aseguradora (cesión de derechos) o rescisión de contrato",
+       "detectar": "aseguradora|rescision",
+       "url": [
+        "requisitos-tramites-agencias/traspaso-por-cesion-de-derechos-aseguradora/",
+        "requisitos-tramites-agencias/traspaso-por-rescision-de-contrato/"
+       ]
+      },
+      {
+       "id": "otros",
+       "etiqueta": "Otro: diplomáticos, municipalidades, SENABED, escritura antes de 1999",
+       "url": [
+        "requisitos-tramites-agencias/traspaso-diplomaticos/",
+        "requisitos-tramites-agencias/traspaso-por-adjudicacion-a-favor-de-municipalidades/",
+        "requisitos-tramites-agencias/traspaso-a-favor-de-senabed-conabed/",
+        "requisitos-tramites-agencias/traspaso-con-escritura-publica-o-factura/"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "quien",
+     "texto": "¿Quién hace el trámite?",
+     "opciones": [
+      {
+       "id": "titular",
+       "etiqueta": "Las partes o su representante legal"
+      },
+      {
+       "id": "tercero",
+       "etiqueta": "Un tercero autorizado",
+       "detectar": "tercer|mandatari",
+       "complemento": "tercero_vehiculos"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cese_prescrito",
+   "nombre": "Cese de actividades por prescripción",
+   "banco": [
+    11
+   ],
+   "disparador": "prescri",
+   "preguntas": [
+    {
+     "id": "quien",
+     "texto": "¿De quién es el cese?",
+     "opciones": [
+      {
+       "id": "individual",
+       "etiqueta": "Persona individual (por fallecimiento)",
+       "detectar": "individual|fallec",
+       "url": [
+        "requisitos-tramites-agencias/cese-por-prescripcion-persona-individual-en-caso-de-fallecimiento-del-contribuyente/",
+        "rtu-digital/cese-de-actividades/"
+       ]
+      },
+      {
+       "id": "juridica",
+       "etiqueta": "Persona jurídica",
+       "detectar": "juridic|empresa|sociedad",
+       "url": [
+        "requisitos-tramites-agencias/cese-por-prescripcion-persona-juridica/",
+        "rtu-digital/cese-de-actividades/"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "facilidades",
+   "nombre": "Facilidades de pago",
+   "banco": [
+    9
+   ],
+   "disparador": "facilidad|convenio de pago",
+   "preguntas": [
+    {
+     "id": "que",
+     "texto": "¿Qué necesita?",
+     "opciones": [
+      {
+       "id": "solicitar",
+       "etiqueta": "Solicitar una facilidad de pago",
+       "detectar": "solicit|pedir",
+       "url": [
+        "requisitos-tramites-agencias/solicitud-de-facilidad-de-pago/",
+        "requisitos-tramites-agencias/facilidades-de-pago/"
+       ],
+       "nota": "Las páginas de facilidades de pago no mencionan el Impuesto Sobre Circulación de Vehículos; el criterio del banco viene del Decreto 70-94 y de un dictamen interno."
+      },
+      {
+       "id": "anotacion",
+       "etiqueta": "Quitar la anotación de un convenio del Impuesto de Circulación",
+       "detectar": "anotacion|sin efecto",
+       "url": [
+        "requisitos-tramites-agencias/requisitos-para-dejar-sin-efecto-anotacion-por-convenio-de-pago-iscv/"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "consulta_nit",
+   "nombre": "No recuerda o quiere confirmar su NIT",
+   "disparador": "(olvid|no (me )?recuerd|no se|consult|averigu|saber|cual es|perd)\\w*.{0,25}\\bnit\\b|\\bnit\\b.{0,20}(olvid|dpi)|\\bnit\\b.{0,50}\\bcui\\b|\\bcui\\b.{0,30}\\bnit\\b|^cui$",
+   "preguntas": [
+    {
+     "id": "que",
+     "texto": "¿Qué necesita?",
+     "opciones": [
+      {
+       "id": "olvido",
+       "etiqueta": "No recuerda su NIT",
+       "detectar": "olvid|recuerd|no se|cual es|perd|consult|averigu",
+       "url": [
+        "consulta-cui-nit/",
+        "preguntas-frecuentes/informacion-de-contribuyentes/"
+       ],
+       "enfoque": "que pasa si he olvidado cual es mi nit"
+      },
+      {
+       "id": "cui",
+       "etiqueta": "Que su NIT sea su número de DPI (CUI)",
+       "detectar": "\\bcui\\b|\\bdpi\\b",
+       "url": [
+        "preguntas-frecuentes/informacion-de-contribuyentes/"
+       ],
+       "enfoque": "si ya tengo nit de persona individual puedo pedir a la sat que mi cui sea mi nit"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "usuario_agencia",
+   "nombre": "Usuario de Agencia Virtual",
+   "banco": [
+    13
+   ],
+   "disparador": "agencia virtual|agenciavirtual",
+   "preguntas": [
+    {
+     "id": "como",
+     "texto": "¿Cómo lo tramita?",
+     "opciones": [
+      {
+       "id": "distancia",
+       "etiqueta": "A distancia, con video",
+       "detectar": "distancia|video|requisit|acceso",
+       "url": [
+        "requisitos-tramites-agencias/activacion-de-usuario-de-agencia-virtual/"
+       ]
+      },
+      {
+       "id": "solicitud",
+       "etiqueta": "Solicitud de usuario (primer paso)",
+       "detectar": "solicitud de usuario",
+       "url": [
+        "solicitud-usuario-agencia-virtual/"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "quien",
+     "texto": "¿Quién lo solicita?",
+     "opciones": [
+      {
+       "id": "individual",
+       "etiqueta": "Persona individual guatemalteca",
+       "enfoque": "tener nit escanea dpi video 10 mb"
+      },
+      {
+       "id": "extranjero",
+       "etiqueta": "Persona extranjera",
+       "detectar": "extranjer|pasaporte",
+       "enfoque": "extranjero pasaporte"
+      },
+      {
+       "id": "mandatario",
+       "etiqueta": "Mandatario",
+       "detectar": "mandat",
+       "enfoque": "mandante mandatario testimonio mandato"
+      },
+      {
+       "id": "juridica",
+       "etiqueta": "Persona jurídica (representante legal)",
+       "detectar": "juridic|empresa|representante",
+       "enfoque": "persona juridica representante legal nombramiento"
+      },
+      {
+       "id": "mortual",
+       "etiqueta": "Mortual",
+       "detectar": "mortual|fallec",
+       "enfoque": "mortual representante de la mortual"
+      },
+      {
+       "id": "discapacidad",
+       "etiqueta": "Persona con discapacidad",
+       "detectar": "discapacidad",
+       "enfoque": "discapacidad tercera persona timbres medicos"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "primer_nit",
+   "nombre": "Primer NIT",
+   "banco": [
+    10
+   ],
+   "disparador": "(primer|solicitar|sacar|obtener|tramitar|inscri\\w*).{0,20}\\bnit\\b|\\bnit\\b.{0,15}(primera vez|nuevo)",
+   "preguntas": [
+    {
+     "id": "quien",
+     "texto": "¿Para quién es el NIT?",
+     "opciones": [
+      {
+       "id": "individual",
+       "etiqueta": "Persona individual en Guatemala",
+       "detectar": "individual|mi nit|primer nit"
+      },
+      {
+       "id": "juridica",
+       "etiqueta": "Persona jurídica",
+       "detectar": "juridic|empresa|sociedad",
+       "url": [
+        "rtu-digital/inscripcion-solicitud-de-nit/"
+       ],
+       "enfoque": "persona juridica"
+      },
+      {
+       "id": "exterior",
+       "etiqueta": "Guatemalteco que vive en el extranjero",
+       "detectar": "extranjero|exterior",
+       "url": [
+        "requisitos-tramites-agencias/inscripcion-nit-sin-obligaciones-para-guatemaltecos-residentes-en-el-extranjero/"
+       ]
+      },
+      {
+       "id": "discapacidad",
+       "etiqueta": "Persona con discapacidad",
+       "detectar": "discapacidad|invalidez",
+       "url": [
+        "requisitos-tramites-agencias/inscripcion-nit-sin-obligaciones-para-personas-con-discapacidad/"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "obligaciones",
+     "texto": "¿Va a tener actividad económica (facturar)?",
+     "solo_si": {
+      "quien": "individual"
+     },
+     "opciones": [
+      {
+       "id": "con",
+       "etiqueta": "Sí, con obligaciones tributarias",
+       "detectar": "factur|negocio|obligaciones",
+       "url": [
+        "requisitos-tramites-agencias/inscripcion-nit-con-obligaciones-tributarias/"
+       ]
+      },
+      {
+       "id": "sin",
+       "etiqueta": "No, sin obligaciones",
+       "detectar": "sin obligaciones",
+       "url": [
+        "requisitos-tramites-agencias/inscripcion-nit-sin-obligaciones-tributarias/"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "canal",
+     "texto": "¿En línea o con cita?",
+     "solo_si": {
+      "quien": "individual"
+     },
+     "opciones": [
+      {
+       "id": "linea",
+       "etiqueta": "En línea",
+       "detectar": "en linea|electronic",
+       "url": [
+        "solicitud-electronica-de-nit/"
+       ]
+      },
+      {
+       "id": "cita",
+       "etiqueta": "Con cita en agencia",
+       "detectar": "\\bcita",
+       "url": [
+        "citas-solicitud-de-nit/"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "importador",
+   "nombre": "Registro de Importadores",
+   "banco": [
+    20
+   ],
+   "disparador": "importa",
+   "preguntas": [
+    {
+     "id": "que",
+     "texto": "¿Qué trámite es?",
+     "opciones": [
+      {
+       "id": "inscripcion",
+       "etiqueta": "Inscripción",
+       "detectar": "inscrib|registrar|requisit",
+       "url": [
+        "requisitos-para-inscripccion-en-el-registro-de-importadores/"
+       ],
+       "enfoque": "requisitos inscripcion registro importadores"
+      },
+      {
+       "id": "cese",
+       "etiqueta": "Cese",
+       "detectar": "cese|baja",
+       "url": [
+        "requisitos-para-inscripccion-en-el-registro-de-importadores/"
+       ],
+       "enfoque": "requisitos cese registro importadores"
+      },
+      {
+       "id": "temporal",
+       "etiqueta": "Permiso temporal",
+       "detectar": "temporal",
+       "url": [
+        "requisitos-para-inscripccion-en-el-registro-de-importadores/"
+       ],
+       "enfoque": "permisos temporales"
+      },
+      {
+       "id": "vehiculos",
+       "etiqueta": "Importa vehículos nuevos",
+       "detectar": "vehicul",
+       "url": [
+        "requisitos-tramites-agencias/inscripcion-de-vehiculos-para-importadores-de-vehiculos-nuevos/",
+        "requisitos-tramites-agencias/autorizacion-de-carpeta-a-importadores-y-distribuidores-de-vehiculos-nuevos/"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "retencion_isr",
+   "nombre": "Retención de ISR",
+   "banco": [
+    7
+   ],
+   "disparador": "retenc",
+   "preguntas": [
+    {
+     "id": "que",
+     "texto": "¿La compra es de bienes o de servicios?",
+     "opciones": [
+      {
+       "id": "bienes",
+       "etiqueta": "Bienes",
+       "detectar": "compra|bien",
+       "accion": "ley_no_disponible",
+       "ley": "Decreto 10-2012, Ley de Actualización Tributaria, artículo 48"
+      },
+      {
+       "id": "servicios",
+       "etiqueta": "Servicios",
+       "detectar": "servicio",
+       "accion": "ley_no_disponible",
+       "ley": "Decreto 10-2012, Ley de Actualización Tributaria, artículo 48"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cambio_regimen",
+   "nombre": "Cambio de régimen del ISR",
+   "banco": [
+    8
+   ],
+   "disparador": "(cambio|cambiar).*regimen",
+   "preguntas": [
+    {
+     "id": "sentido",
+     "texto": "¿De qué régimen a cuál?",
+     "opciones": [
+      {
+       "id": "a_simplificado",
+       "etiqueta": "De Utilidades a Opcional Simplificado",
+       "accion": "ley_no_disponible",
+       "ley": "Decreto 10-2012, Ley de Actualización Tributaria, artículo 51"
+      },
+      {
+       "id": "a_utilidades",
+       "etiqueta": "De Opcional Simplificado a Utilidades",
+       "accion": "ley_no_disponible",
+       "ley": "Decreto 10-2012, Ley de Actualización Tributaria, artículo 51"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "isr_trimestral",
+   "nombre": "ISR trimestral",
+   "banco": [
+    15
+   ],
+   "disparador": "trimestr",
+   "preguntas": [
+    {
+     "id": "que",
+     "texto": "¿Qué necesita saber?",
+     "opciones": [
+      {
+       "id": "plazo",
+       "etiqueta": "Plazo del pago trimestral (Régimen sobre Utilidades)",
+       "detectar": "cuando|plazo|fecha",
+       "accion": "ley_no_disponible",
+       "ley": "Decreto 10-2012, Ley de Actualización Tributaria, artículo 38"
+      },
+      {
+       "id": "anual",
+       "etiqueta": "Declaración anual",
+       "detectar": "anual",
+       "accion": "ley_no_disponible",
+       "ley": "Decreto 10-2012, Ley de Actualización Tributaria"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "iva_donacion",
+   "nombre": "IVA en donaciones",
+   "banco": [
+    16
+   ],
+   "disparador": "donacion",
+   "preguntas": [
+    {
+     "id": "bien",
+     "texto": "¿Qué se dona?",
+     "opciones": [
+      {
+       "id": "inmueble",
+       "etiqueta": "Bien inmueble",
+       "detectar": "inmueble",
+       "accion": "ley_no_disponible",
+       "ley": "Decreto 27-92, Ley del IVA, artículo 7, numeral 3, inciso b"
+      },
+      {
+       "id": "mueble",
+       "etiqueta": "Bien mueble",
+       "detectar": "\\bmueble",
+       "accion": "ley_no_disponible",
+       "ley": "Decreto 27-92, Ley del IVA"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "iso",
+   "nombre": "Impuesto de Solidaridad (ISO)",
+   "banco": [
+    17
+   ],
+   "disparador": "solidaridad|\\biso\\b",
+   "preguntas": [
+    {
+     "id": "entidad",
+     "texto": "¿Qué tipo de entidad es?",
+     "opciones": [
+      {
+       "id": "no_lucrativa",
+       "etiqueta": "Entidad no lucrativa",
+       "detectar": "no lucrativ",
+       "accion": "ley_no_disponible",
+       "ley": "Decreto 73-2008, Ley del Impuesto de Solidaridad, artículo 4 (no figura en el listado de leyes del portal)"
+      },
+      {
+       "id": "lucrativa",
+       "etiqueta": "Empresa o persona con actividad mercantil",
+       "accion": "ley_no_disponible",
+       "ley": "Decreto 73-2008, Ley del Impuesto de Solidaridad"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

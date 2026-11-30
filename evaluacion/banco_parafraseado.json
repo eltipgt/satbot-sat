@@ -1,0 +1,519 @@
+{
+ "nota": "Paráfrasis escritas a mano el 24-nov-2026 a partir de 40 preguntas frecuentes y 15 trámites sacados al azar (semilla 2411); se omitieron F02, F20 y F30 por ser demasiado específicas o vagas. Las escribió quien construye el buscador: conviene que la SAT agregue las suyas.",
+ "items": [
+  {
+   "id": "F00",
+   "consulta": "soy notario y quiero ver si el que vende el carro esta omiso con la sat",
+   "url": [
+    "https://portal.sat.gob.gt/portal/preguntas-frecuentes/temas-de-vehiculos/"
+   ],
+   "pregunta_faq": "Como Notario, ¿Cómo puedo saber si el vendedor o comprador del vehículo está omiso ante la SAT?",
+   "origen": "pregunta frecuente parafraseada"
+  },
+  {
+   "id": "F01",
+   "consulta": "como hago para facturar electronicamente, cual es el proceso",
+   "url": [
+    "https://portal.sat.gob.gt/portal/preguntas-frecuentes/cumplimiento-tributario/"
+   ],
+   "pregunta_faq": "¿Cuál es el proceso de emisión de Factura Electrónica en Línea?",
+   "origen": "pregunta frecuente parafraseada"
+  },
+  {
+   "id": "F03",
+   "consulta": "me dan la solvencia fiscal aunque no haya actualizado mis datos del nit",
+   "url": [
+    "https://portal.sat.gob.gt/portal/preguntas-frecuentes/cumplimiento-tributario/"
+   ],
+   "pregunta_faq": "¿Puedo obtener mi Solvencia Fiscal si no tengo NIT actualizado?",
+   "origen": "pregunta frecuente parafraseada"
+  },
+  {
+   "id": "F04",
+   "consulta": "quienes pueden dar facturas electronicas dte",
+   "url": [
+    "https://portal.sat.gob.gt/portal/preguntas-frecuentes/cumplimiento-tributario/"
+   ],
+   "pregunta_faq": "¿Qué contribuyentes pueden emitir facturas y otros Documentos Tributarios Electrónicos (DTE) en el Régimen FEL?",
+   "origen": "pregunta frecuente parafraseada"
+  },
+  {
+   "id": "F05",
+   "consulta": "con que formulario pido que me devuelvan lo que pague de mas por error",
+   "url": [
+    "https://portal.sat.gob.gt/portal/preguntas-frecuentes/contribuyentes-especiales/"
+   ],
+   "pregunta_faq": "¿Cuál es el formulario para solicitar la devolución de un pago indebido?",
+   "origen": "pregunta frecuente parafraseada"
+  },
+  {
+   "id": "F06",
+   "consulta": "hasta cuanto puedo vender al año para ser pequeño contribuyente",
+   "url": [
+    "https://portal.sat.gob.gt/portal/preguntas-frecuentes/decreto-31-2024-ley-para-la-integracion-del-sector-productivo-primario-y-agropecuario/"
+   ],
+   "pregunta_faq": "¿Cuál es el monto de ingresos anuales para inscribirse en el Régimen de Pequeño Contribuyente?",
+   "origen": "pregunta frecuente parafraseada"
+  },
+  {
+   "id": "F07",
+   "consulta": "formularios para cultivo y cosecha de tabaco",
+   "url": [
+    "https://portal.sat.gob.gt/portal/preguntas-frecuentes/contribuyentes-especiales/"
+   ],
+   "pregunta_faq": "¿Qué formularios se encuentran vigentes para siembra, cultivo, cosecha, compra, tránsito e importación de tabaco y sus productos derivados?",
+   "origen": "pregunta frecuente parafraseada"
+  },
+  {
+   "id": "F08",
+   "consulta": "en la duca la casilla valido hasta significa que se vence",
+   "url": [
+    "https://portal.sat.gob.gt/portal/preguntas-frecuentes/temas-aduaneros/"
+   ],
+   "pregunta_faq": "¿La casilla 56 “Válido hasta” de la DUCA es porque tiene un vencimiento?",
+   "origen": "pregunta frecuente parafraseada"
+  },
+  {
+   "id": "F09",
+   "consulta": "como se llena el 1321",
+   "url": [
+    "https://portal.sat.gob.gt/portal/preguntas-frecuentes/cumplimiento-tributario/"
+   ],
+   "pregunta_faq": "¿Cómo lleno el formulario SAT-1321?",
+   "origen": "pregunta frecuente parafraseada"
+  },
+  {
+   "id": "F10",
+   "consulta": "ya pedi mi nit en linea a que oficina tengo que ir para terminar",
+   "url": [
+    "https://portal.sat.gob.gt/portal/preguntas-frecuentes/informacion-de-contribuyentes/"
+   ],
+   "pregunta_faq": "¿A qué agencia me debo presentar a finalizar mi solicitud de NIT?",
+   "origen": "pregunta frecuente parafraseada"
+  },
+  {
+   "id": "F11",
+   "consulta": "se puede activar el gestor tributario desde solicitud de gestores",
+   "url": [
+    "https://portal.sat.gob.gt/portal/preguntas-frecuentes/temas-de-vehiculos/"
+   ],
+   "pregunta_faq": "¿Puede habilitarse el Gestor Tributario desde la opción Solicitud de Gestores Tributarios?",
+   "origen": "pregunta frecuente parafraseada"
+  },
+  {
+   "id": "F12",
+   "consulta": "como mando una muestra al laboratorio para resolucion anticipada",
+   "url": [
+    "https://portal.sat.gob.gt/portal/preguntas-frecuentes/temas-aduaneros/"
+   ],
+   "pregunta_faq": "¿Cómo se debe presentar una muestra, para solicitud de Resolución Anticipada?",
+   "origen": "pregunta frecuente parafraseada"
+  },
+  {
+   "id": "F13",
+   "consulta": "se puede cambiar o ampliar un criterio institucional de la sat",
+   "url": [
+    "https://portal.sat.gob.gt/portal/preguntas-frecuentes/temas-juridicos/"
+   ],
+   "pregunta_faq": "¿Se puede modificar o ampliar un Criterio Tributario Institucional?",
+   "origen": "pregunta frecuente parafraseada"
+  },
+  {
+   "id": "F14",
+   "consulta": "puedo pedir por internet importacion temporal para volver a exportar igual",
+   "url": [
+    "https://portal.sat.gob.gt/portal/preguntas-frecuentes/temas-aduaneros/"
+   ],
+   "pregunta_faq": "¿Puedo ingresar electrónicamente una solicitud de importación temporal con reexportación en el mismo estado?",
+   "origen": "pregunta frecuente parafraseada"
+  },
+  {
+   "id": "F15",
+   "consulta": "que papeles necesito para inscribirme como auxiliar de gestor",
+   "url": [
+    "https://portal.sat.gob.gt/portal/preguntas-frecuentes/temas-de-vehiculos/"
+   ],
+   "pregunta_faq": "¿Qué requisitos se necesitan para iniciar la solicitud electrónica de inscripción de Auxiliar de Gestor Tributario?",
+   "origen": "pregunta frecuente parafraseada"
+  },
+  {
+   "id": "F16",
+   "consulta": "que significa arancel",
+   "url": [
+    "https://portal.sat.gob.gt/portal/preguntas-frecuentes/temas-aduaneros/"
+   ],
+   "pregunta_faq": "¿Qué es un arancel?",
+   "origen": "pregunta frecuente parafraseada"
+  },
+  {
+   "id": "F17",
+   "consulta": "cuanto tardan en poner o quitar el marchamo electronico",
+   "url": [
+    "https://portal.sat.gob.gt/portal/preguntas-frecuentes/temas-aduaneros/"
+   ],
+   "pregunta_faq": "¿En cuánto tiempo se tiene planificado realizar la colocación o retiro del marchamo electrónico, para el inicio o finalización de tránsito aduanero?",
+   "origen": "pregunta frecuente parafraseada"
+  },
+  {
+   "id": "F18",
+   "consulta": "si importo software necesito manifiesto de carga",
+   "url": [
+    "https://portal.sat.gob.gt/portal/preguntas-frecuentes/temas-aduaneros/"
+   ],
+   "pregunta_faq": "¿Es necesario utilizar un manifiesto de carga en la importación de software?",
+   "origen": "pregunta frecuente parafraseada"
+  },
+  {
+   "id": "F19",
+   "consulta": "requisitos formales del recurso de revision aduanero",
+   "url": [
+    "https://portal.sat.gob.gt/portal/preguntas-frecuentes/temas-aduaneros/"
+   ],
+   "pregunta_faq": "¿Cuáles son las formalidades que debe cumplir el Recurso de Revisión?",
+   "origen": "pregunta frecuente parafraseada"
+  },
+  {
+   "id": "F21",
+   "consulta": "si pago la multa con el 0860 en agencia virtual me hacen descuento",
+   "url": [
+    "https://portal.sat.gob.gt/portal/preguntas-frecuentes/cumplimiento-tributario/"
+   ],
+   "pregunta_faq": "¿Existe alguna rebaja si pago una infracción con un recibo SAT-0860 desde la Agencia Virtual?",
+   "origen": "pregunta frecuente parafraseada"
+  },
+  {
+   "id": "F22",
+   "consulta": "donde encuentro el formulario 2410 de devolucion",
+   "url": [
+    "https://portal.sat.gob.gt/portal/preguntas-frecuentes/contribuyentes-especiales/"
+   ],
+   "pregunta_faq": "¿En dónde se encuentra ubicado el formulario electrónico 2410 de Solicitud de Devolución de Pagos Indebidos?",
+   "origen": "pregunta frecuente parafraseada"
+  },
+  {
+   "id": "F23",
+   "consulta": "donde veo el numero de pasaporte en la declaracion de viajero",
+   "url": [
+    "https://portal.sat.gob.gt/portal/preguntas-frecuentes/temas-aduaneros/"
+   ],
+   "pregunta_faq": "¿Dónde puedo ubicar el número de pasaporte y libreta?",
+   "origen": "pregunta frecuente parafraseada"
+  },
+  {
+   "id": "F24",
+   "consulta": "para que sirve el formulario 1311",
+   "url": [
+    "https://portal.sat.gob.gt/portal/preguntas-frecuentes/cumplimiento-tributario/"
+   ],
+   "pregunta_faq": "¿Qué pago realizas con el formulario SAT-1311?",
+   "origen": "pregunta frecuente parafraseada"
+  },
+  {
+   "id": "F25",
+   "consulta": "requisitos para ser deposito aduanero temporal",
+   "url": [
+    "https://portal.sat.gob.gt/portal/preguntas-frecuentes/temas-aduaneros/"
+   ],
+   "pregunta_faq": "Requisitos para autorización como Depósito Aduanero Temporal",
+   "origen": "pregunta frecuente parafraseada"
+  },
+  {
+   "id": "F26",
+   "consulta": "ya tengo un cambio de correo en tramite puedo hacer otro",
+   "url": [
+    "https://portal.sat.gob.gt/portal/preguntas-frecuentes/gestiones-en-linea/"
+   ],
+   "pregunta_faq": "Si tengo una gestión de Cambio de correo de Agencia Virtual en proceso ¿Puedo generar una nueva gestión?",
+   "origen": "pregunta frecuente parafraseada"
+  },
+  {
+   "id": "F27",
+   "consulta": "cualquiera puede ser agente retenedor de iva",
+   "url": [
+    "https://portal.sat.gob.gt/portal/preguntas-frecuentes/contribuyentes-especiales/"
+   ],
+   "pregunta_faq": "¿Cualquier Contribuyente puede ser Agente de Retención?",
+   "origen": "pregunta frecuente parafraseada"
+  },
+  {
+   "id": "F28",
+   "consulta": "subi una factura a retenciones web y me sale error no la procesa",
+   "url": [
+    "https://portal.sat.gob.gt/portal/preguntas-frecuentes/contribuyentes-especiales/"
+   ],
+   "pregunta_faq": "Realicé una carga de una factura y no procesó el documentos mostrandose el error",
+   "origen": "pregunta frecuente parafraseada"
+  },
+  {
+   "id": "F29",
+   "consulta": "como grabo el video para cambiar mi correo de la agencia virtual",
+   "url": [
+    "https://portal.sat.gob.gt/portal/preguntas-frecuentes/gestiones-en-linea/"
+   ],
+   "pregunta_faq": "¿Cómo debo de realizar el video para poder cambiar el correo electrónico de Agencia Virtual?",
+   "origen": "pregunta frecuente parafraseada"
+  },
+  {
+   "id": "F31",
+   "consulta": "como arreglo un incumplimiento por presencia fiscal",
+   "url": [
+    "https://portal.sat.gob.gt/portal/preguntas-frecuentes/cumplimiento-tributario/"
+   ],
+   "pregunta_faq": "¿Cómo solvento un incumplimiento por presencia fiscal FISEL?",
+   "origen": "pregunta frecuente parafraseada"
+  },
+  {
+   "id": "F32",
+   "consulta": "requisitos zona de desarrollo economico especial publica",
+   "url": [
+    "https://portal.sat.gob.gt/portal/preguntas-frecuentes/temas-aduaneros/"
+   ],
+   "pregunta_faq": "Requisitos para autorización como Zonas de Desarrollo Económico Especial Pública -ZDEEP-",
+   "origen": "pregunta frecuente parafraseada"
+  },
+  {
+   "id": "F33",
+   "consulta": "como declaro y pago los formularios en declaraguate",
+   "url": [
+    "https://portal.sat.gob.gt/portal/preguntas-frecuentes/cumplimiento-tributario/"
+   ],
+   "pregunta_faq": "¿Cómo presento y pago los formularios?",
+   "origen": "pregunta frecuente parafraseada"
+  },
+  {
+   "id": "F34",
+   "consulta": "tengo permiso delegado como entro para agendar o cancelar una cita",
+   "url": [
+    "https://portal.sat.gob.gt/portal/preguntas-frecuentes/gestiones-en-linea/"
+   ],
+   "pregunta_faq": "¿Cómo ingreso a Agencia Virtual con permiso delegado para crear, modificar o cancelar una cita?",
+   "origen": "pregunta frecuente parafraseada"
+  },
+  {
+   "id": "F35",
+   "consulta": "no me salen las facturas para hacer la retencion de isr",
+   "url": [
+    "https://portal.sat.gob.gt/portal/preguntas-frecuentes/contribuyentes-especiales/"
+   ],
+   "pregunta_faq": "No me aparecen las facturas para emitir retención de ISR. ¿Qué debo realizar?",
+   "origen": "pregunta frecuente parafraseada"
+  },
+  {
+   "id": "F36",
+   "consulta": "que ley regula el comite de criterios tributarios",
+   "url": [
+    "https://portal.sat.gob.gt/portal/preguntas-frecuentes/temas-juridicos/"
+   ],
+   "pregunta_faq": "¿Cuál es la Normativa que regula el funcionamiento del Comité de Criterios Tributarios de la Superintendencia de Administración Tributaria?",
+   "origen": "pregunta frecuente parafraseada"
+  },
+  {
+   "id": "F37",
+   "consulta": "cuales son los impuestos mas importantes del pais",
+   "url": [
+    "https://portal.sat.gob.gt/portal/preguntas-frecuentes/cumplimiento-tributario/"
+   ],
+   "pregunta_faq": "¿Cuáles son los principales impuestos en Guatemala?",
+   "origen": "pregunta frecuente parafraseada"
+  },
+  {
+   "id": "F38",
+   "consulta": "me da error la contraseña cuando voy a emitir facturas electronicas",
+   "url": [
+    "https://portal.sat.gob.gt/portal/preguntas-frecuentes/cumplimiento-tributario/"
+   ],
+   "pregunta_faq": "¿Qué debo hacer cuando me muestra error al ingresar la contraseña asociada en la emisión de mis Documentos Tributarios Electrónicos -DTE-?",
+   "origen": "pregunta frecuente parafraseada"
+  },
+  {
+   "id": "F39",
+   "consulta": "hay que declarar isr trimestral de octubre a diciembre",
+   "url": [
+    "https://portal.sat.gob.gt/portal/preguntas-frecuentes/cumplimiento-tributario/"
+   ],
+   "pregunta_faq": "¿Se presenta la declaración del ISR del trimestre de octubre a diciembre?",
+   "origen": "pregunta frecuente parafraseada"
+  },
+  {
+   "id": "T00",
+   "consulta": "como me habilito para emitir constancias cais",
+   "url": [
+    "habilitacion-emision-cais"
+   ],
+   "origen": "trámite parafraseado"
+  },
+  {
+   "id": "T01",
+   "consulta": "quiero pasar un carro a mi nombre con el certificado endosado por notario",
+   "url": [
+    "traspaso-con-certificado-de-propiedad-de-vehiculos"
+   ],
+   "origen": "trámite parafraseado"
+  },
+  {
+   "id": "T02",
+   "consulta": "entrega de distintivos para productos importados",
+   "url": [
+    "despacho-de-distintivos-de-control-de-productos-importados"
+   ],
+   "origen": "trámite parafraseado"
+  },
+  {
+   "id": "T03",
+   "consulta": "actualizar datos de un cocode organizacion comunitaria",
+   "url": [
+    "actualizacion-de-organizaciones-comunitarias"
+   ],
+   "origen": "trámite parafraseado"
+  },
+  {
+   "id": "T04",
+   "consulta": "pasarme de pequeño contribuyente a regimen general de iva",
+   "url": [
+    "actualizacion-cambio-de-regimen-de-pequeno-contribuyente-a-regimen-general"
+   ],
+   "origen": "trámite parafraseado"
+  },
+  {
+   "id": "T05",
+   "consulta": "quiero suspender mi negocio por un tiempo",
+   "url": [
+    "cese-temporal-de-actividades"
+   ],
+   "origen": "trámite parafraseado"
+  },
+  {
+   "id": "T06",
+   "consulta": "copropiedad de bienes como se inscribe",
+   "url": [
+    "copropiedad-por-adquisicion-de-bienes"
+   ],
+   "origen": "trámite parafraseado"
+  },
+  {
+   "id": "T07",
+   "consulta": "cancelar el nit de una empresa administrativamente",
+   "url": [
+    "cese-de-nit-administrativo-juridico"
+   ],
+   "origen": "trámite parafraseado"
+  },
+  {
+   "id": "T08",
+   "consulta": "actualizacion de la cdag confederacion deportiva",
+   "url": [
+    "confederacion-deportiva-autonoma-de-guatemala"
+   ],
+   "origen": "trámite parafraseado"
+  },
+  {
+   "id": "T09",
+   "consulta": "confirmar mis datos cada año en la sat",
+   "url": [
+    "ratificacion-o-confirmacion-anual-de-datos"
+   ],
+   "origen": "trámite parafraseado"
+  },
+  {
+   "id": "T10",
+   "consulta": "inscribir un cocode en la sat",
+   "url": [
+    "inscripcion-organizaciones-comunitarias"
+   ],
+   "origen": "trámite parafraseado"
+  },
+  {
+   "id": "T11",
+   "consulta": "devolucion del iprima de primeras placas",
+   "url": [
+    "devolucion-de-impuesto-de-primeras-placas-iprima"
+   ],
+   "origen": "trámite parafraseado"
+  },
+  {
+   "id": "T12",
+   "consulta": "nit para la organizacion de padres de familia de la escuela",
+   "url": [
+    "organizacion-de-padres-de-familia-opf"
+   ],
+   "origen": "trámite parafraseado"
+  },
+  {
+   "id": "T13",
+   "consulta": "perdi el certificado de propiedad del carro como saco otro",
+   "url": [
+    "reposicion-de-certificado-de-propiedad"
+   ],
+   "origen": "trámite parafraseado"
+  },
+  {
+   "id": "T14",
+   "consulta": "dar de baja un carro que ya no sirve",
+   "url": [
+    "inactivacion-de-vehiculos"
+   ],
+   "origen": "trámite parafraseado"
+  },
+  {
+   "id": "C0",
+   "consulta": "mi papa fallecio como cierro su nit",
+   "url": [
+    "fallec"
+   ],
+   "claves": [
+    "fallec"
+   ],
+   "origen": "frase de operador"
+  },
+  {
+   "id": "C1",
+   "consulta": "cuanto cobran de multa por declarar tarde el iva",
+   "url": [],
+   "claves": [
+    "iva"
+   ],
+   "origen": "frase de operador",
+   "claves_alguna": [
+    "multa",
+    "sancion",
+    "extemporan"
+   ]
+  },
+  {
+   "id": "C2",
+   "consulta": "que necesito para sacar factura electronica",
+   "url": [
+    "fel"
+   ],
+   "claves": [],
+   "origen": "frase de operador"
+  },
+  {
+   "id": "C3",
+   "consulta": "cuanto tiempo tengo para ratificar mis datos del rtu",
+   "url": [],
+   "claves": [
+    "ratific"
+   ],
+   "origen": "frase de operador"
+  },
+  {
+   "id": "N0",
+   "consulta": "puedo pagar el iusi en la sat",
+   "url": null,
+   "origen": "sin respuesta esperada en el portal"
+  },
+  {
+   "id": "N1",
+   "consulta": "xyzzy planeta marte foo",
+   "url": null,
+   "origen": "sin respuesta esperada en el portal"
+  },
+  {
+   "id": "N2",
+   "consulta": "a que hora abre el museo nacional de historia",
+   "url": null,
+   "origen": "sin respuesta esperada en el portal"
+  }
+ ]
+}

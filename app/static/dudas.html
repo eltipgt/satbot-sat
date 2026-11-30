@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Dudas registradas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--primario:#145faa;--acero:#17527f;--marino:#093758;--tinta:#313335;--suave:#5d6670;--borde:#cdd4de;--borde-suave:#e3e8ef;
+  --claro:#f0f9ff;--papel:#fff;--fondo:#fff;--ambar:#8a5a00;--fuente:'Open Sans',ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+:root[data-theme="dark"]{--primario:#5fa8e8;--acero:#9cc3e6;--tinta:#e4e9ef;--suave:#a3afbd;--borde:#34465a;--borde-suave:#273748;
+  --claro:#0f2234;--papel:#14283b;--fondo:#0b1b2a;--ambar:#f0c36b}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:var(--fondo)}
+body{font-family:var(--fuente);color:var(--tinta);font-size:15px;line-height:1.55}
+a{color:var(--primario)}
+.cont{max-width:1000px;margin:0 auto;padding:0 20px}
+.aviso{background:#061f33;color:#dce9f5;font-size:12.5px;font-weight:600;text-align:center;padding:7px 16px}
+.nav{background:var(--marino);color:#fff}
+.nav .cont{display:flex;align-items:center;gap:16px;min-height:70px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+.nav img{height:42px}
+.nav .nombre{padding-left:16px;border-left:1px solid rgba(255,255,255,.3);line-height:1.2}
+.nav b{display:block;font-size:17px}.nav span{font-size:12.5px;color:#b9cfe3}
+.nav .der{margin-left:auto;font-size:13px}.nav .der a{color:#dce9f5}
+h1{font-size:clamp(24px,3.2vw,34px);color:var(--marino);margin:32px 0 4px;line-height:1.2}
+:root[data-theme="dark"] h1{color:#e8f1fa}
+.sub{color:var(--suave);font-size:14px;margin-bottom:18px}
+.ceja{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--acero)}
+.barra{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:22px}
+.seg{display:inline-flex;border:1px solid var(--borde);border-radius:40px;padding:3px}
+.seg button{border:0;background:transparent;border-radius:40px;padding:6px 14px;font:inherit;font-size:13.5px;cursor:pointer;color:var(--suave)}
+.seg button[aria-pressed="true"]{background:var(--claro);color:var(--primario);font-weight:600}
+.btn{display:inline-flex;align-items:center;border:1px solid var(--borde);border-radius:40px;padding:7px 16px;font-size:13.5px;font-weight:600;color:var(--primario);text-decoration:none}
+.cifras{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--borde-suave);border-bottom:1px solid var(--borde-suave);margin-bottom:8px}
+.cifra{padding:16px 0}
+.cifra+.cifra{padding-left:20px;border-left:1px solid var(--borde-suave)}
+.cifra b{display:block;font-size:30px;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--marino)}
+:root[data-theme="dark"] .cifra b{color:#e8f1fa}
+.cifra span{font-size:13px;color:var(--suave)}
+@media (max-width:640px){.cifras{grid-template-columns:1fr 1fr}.cifra:nth-child(3){padding-left:0;border-left:0}}
+section{padding:22px 0;border-bottom:1px solid var(--borde-suave)}
+section h2{margin-bottom:10px}
+section p.nota{font-size:13px;color:var(--suave);margin:-4px 0 10px}
+.lista{list-style:none}
+.lista li{display:flex;gap:12px;align-items:baseline;padding:7px 0;border-top:1px solid var(--borde-suave);font-size:14.5px}
+.lista li:first-child{border-top:0}
+.lista .n{min-width:34px;text-align:right;font-weight:700;color:var(--primario);font-variant-numeric:tabular-nums}
+.lista small{display:block;color:var(--suave);font-size:12.5px}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:0 32px}
+@media (max-width:760px){.dos{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--suave);padding:6px 8px;border-bottom:1px solid var(--borde)}
+td{padding:8px;border-bottom:1px solid var(--borde-suave);vertical-align:top}
+td.f{white-space:nowrap;color:var(--suave);font-variant-numeric:tabular-nums}
+@media (max-width:640px){.opc{display:none}}
+.vacio{color:var(--suave);font-size:14px}
+.pie{padding:18px 0 28px;font-size:12px;color:var(--suave)}
+.aten{border:1px solid var(--borde,#d5dee8);border-radius:12px;margin:8px 0;background:var(--papel,#fff)}
+.aten>summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:96px 1fr auto;gap:4px 14px;padding:10px 14px;align-items:baseline}
+.aten>summary::-webkit-details-marker{display:none}
+.aten>summary small{color:var(--suave);font-size:12px}
+.aten .des{font-size:12px;font-weight:700;border-radius:40px;padding:2px 9px;white-space:nowrap}
+.des.resuelta{background:#e3f4ea;color:#11643a}.des.no_resuelta{background:#fdeaea;color:#9b1c1c}.des.escalada{background:#fff4dc;color:#7a5200}.des.sin{background:#eef2f6;color:#5a6b7d}
+.aten ol{margin:0;padding:4px 14px 12px 40px;font-size:14px;line-height:1.5}
+.aten ol li small{color:var(--suave);margin-right:6px;font-variant-numeric:tabular-nums}
+.aten .det{padding:0 14px 12px;font-size:13px;color:var(--suave)}
+@media (max-width:600px){.aten>summary{grid-template-columns:1fr auto}.aten>summary .f{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<div class="aviso">Prototipo InnovaCon 2026 · no es un servicio oficial de la SAT</div>
+<header class="nav"><div class="cont">
+  <img src="static/logo_sat_blanco.png" alt="SAT" width="106" height="42">
+  <div class="nombre"><b>Prototipo InnovaCon 2026</b><span>Reto H-03</span></div>
+  <div class="der"><a href="./">Volver a la consulta</a></div>
+</div></header>
+<main class="cont">
+  <h1>Dudas registradas</h1>
+  <p class="sub">Lo que preguntan los colaboradores y cómo terminó cada duda. Los NIT, DPI, teléfonos y correos se guardan tapados.</p>
+  <div class="barra">
+    <div class="seg" role="group" aria-label="Origen">
+      <button type="button" data-o="real" aria-pressed="true">Uso real</button>
+      <button type="button" data-o="interno">Pruebas internas</button>
+      <button type="button" data-o="prueba">Marcadas de prueba</button>
+      <button type="button" data-o="todas">Todas</button>
+    </div>
+    <a class="btn" id="excel" href="api/dudas.xlsx?origen=real">Descargar en Excel</a>
+  </div>
+  <div id="cuerpo"><p class="vacio">Cargando…</p></div>
+</main>
+<footer class="pie"><div class="cont">«Uso real» son las consultas que llegan por la dirección pública; «Pruebas internas», las hechas desde el propio servidor.</div></footer>
+<script>
+const $=s=>document.querySelector(s);
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Number(n||0).toLocaleString('es-GT');
+const fecha=t=>t?t.slice(8,10)+'/'+t.slice(5,7)+' '+t.slice(11,16):'';
+const CANAL={contact_center:'Contact center',ventanilla:'Oficina o agencia','sin indicar':'Sin indicar'};
+try{const t=localStorage.getItem('satbot-tema');if(t)document.documentElement.dataset.theme=t;}catch(e){}
+function lista(items,f){return items.length?`<ul class="lista">${items.map(f).join('')}</ul>`:'<p class="vacio">Sin datos todavía.</p>';}
+async function cargar(o){
+  $('#excel').href='api/dudas.xlsx?origen='+o;
+  const d=await fetch('api/dudas?origen='+o).then(r=>r.json()).catch(()=>null);
+  if(!d){$('#cuerpo').innerHTML='<p class="vacio">No se pudo cargar.</p>';return;}
+  if(d.detail==='clave'){location.href='dudas';return;}
+  if(!d.total){$('#cuerpo').innerHTML=(d.atenciones&&d.atenciones.terminadas?'':'')+`<p class="vacio">Todavía no hay dudas en este grupo.${o==='real'&&d.origenes.interno?` Hay ${fmt(d.origenes.interno)} de pruebas internas.`:''}</p>`;return;}
+  const A=d.atenciones||{lista:[],terminadas:0,sin_terminar:0,por_desenlace:{}};
+  const mmss=s=>s==null?'—':`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+  const CLS={'Resuelta':'resuelta','No resuelta':'no_resuelta','Se escaló':'escalada'};
+  const atenciones=`<section><h2 class="ceja">Atenciones</h2>
+    <p class="nota">Cada atención es una llamada o visita completa: desde la primera búsqueda hasta volver a Inicio o cerrar la página. ${fmt(A.terminadas)} registradas · duración mediana ${mmss(A.mediana_s)}.</p>
+    ${A.lista.length?A.lista.map(a=>`<details class="aten"><summary><span class="f">${fecha(a.fin)}</span><span>${esc(a.consulta||'—')}<br><small>${a.operador?'Operador '+esc(a.operador)+' · ':''}${a.ruta.length} pasos · ${mmss(a.duracion_s)}${a.req_total?` · requisitos ${a.req_marcados} de ${a.req_total}`:''}${a.copio?' · copió':''}</small></span>${CLS[a.desenlace_texto]?`<span class="des ${CLS[a.desenlace_texto]}">${esc(a.desenlace_texto)}</span>`:'<span></span>'}</summary>
+      <ol>${a.ruta.map(p=>`<li><small>${mmss(p.s)}</small><b>${esc(p.t)}:</b> ${esc(p.v)}</li>`).join('')}</ol>
+      <div class="det">${a.pagina?`Ficha final: ${a.pagina_url?`<a href="${esc(a.pagina_url)}" target="_blank" rel="noopener">${esc(a.pagina)}</a>`:esc(a.pagina)}<br>`:''}${a.req_lista.length?`Requisitos marcados: ${a.req_lista.map(esc).join(' · ')}<br>`:''}${a.casos_abiertos?`Casos especiales abiertos: ${a.casos_abiertos}<br>`:''}${a.nota?`Nota: ${esc(a.nota)}`:''}</div></details>`).join(''):'<p class="vacio">Todavía no hay atenciones en este grupo.</p>'}</section>`;
+  const pct=x=>d.total?Math.round(100*x/d.total)+' %':'';
+  let h=`<div class="cifras">
+    <div class="cifra"><b>${fmt(d.total)}</b><span>dudas</span></div>
+    <div class="cifra"><b>${fmt(d.respondidas)}</b><span>respondidas · ${pct(d.respondidas)}</span></div>
+    <div class="cifra"><b>${fmt(d.sin_respuesta)}</b><span>sin respuesta · ${pct(d.sin_respuesta)}</span></div>
+    <div class="cifra"><b>${fmt(d.copiaron)}</b><span>copiaron los requisitos</span></div></div>`;
+  h+=`<section><h2 class="ceja">Sin respuesta: qué documentar</h2><p class="nota">Dudas que no encontraron una fuente pública clara o que quedaron a medias.</p>
+    ${lista(d.sin_respuesta_lista,x=>`<li><span class="n">${x.veces}</span><span>${esc(x.consulta)}<small>${esc(x.resultado)}</small></span></li>`)}</section>`;
+  h+=`<div class="dos"><section><h2 class="ceja">Más frecuentes</h2>${lista(d.frecuentes,x=>`<li><span class="n">${x.veces}</span><span>${esc(x.consulta)}</span></li>`)}</section>
+    <section><h2 class="ceja">Trámites más consultados</h2>${lista(d.tramites,x=>`<li><span class="n">${x.dudas}</span><span>${esc(x.tramite)}</span></li>`)}
+    <h2 class="ceja" style="margin-top:22px">Cómo terminaron</h2>${lista(d.por_resultado,x=>`<li><span class="n">${x.dudas}</span><span>${esc(x.texto)}</span></li>`)}
+    <p class="nota" style="margin-top:12px">Canal: ${Object.entries(d.canal).map(([k,v])=>`${esc(CANAL[k]||k)} ${fmt(v)}`).join(' · ')} · ¿Le sirvió?: sí ${fmt(d.calificaciones.si)}, no ${fmt(d.calificaciones.no)}</p></section></div>`;
+  h+=`<section><h2 class="ceja">Últimas dudas</h2><table><thead><tr><th>Fecha</th><th>Consulta</th><th class="opc">Trámite</th><th>Resultado</th></tr></thead><tbody>
+    ${d.ultimas.map(x=>`<tr><td class="f">${fecha(x.inicio)}</td><td>${esc(x.consulta)}</td><td class="opc">${esc(x.tramite_nombre||'—')}</td><td>${esc(x.resultado_texto)}</td></tr>`).join('')}</tbody></table></section>`;
+  $('#cuerpo').innerHTML=atenciones+h;
+}
+document.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-o]').forEach(x=>x.setAttribute('aria-pressed',x===b));cargar(b.dataset.o);});
+const O0=['real','interno','prueba','todas'].includes(new URLSearchParams(location.search).get('origen'))?new URLSearchParams(location.search).get('origen'):'real';
+document.querySelectorAll('[data-o]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.o===O0));
+cargar(O0);
+</script>
+</body>
+</html>
